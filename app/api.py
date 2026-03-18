@@ -12,7 +12,7 @@ API Endpoints:
 
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import Response
-from rembg import remove
+from rembg import remove, new_session
 import io
 
 app = FastAPI(
@@ -38,8 +38,11 @@ async def remove_background(file: UploadFile = File(...)):
     # Read uploaded file
     input_data = await file.read()
     
+    # Create session with u2netp model
+    session = new_session('u2netp')
+    
     # Remove background
-    output_data = remove(input_data)
+    output_data = remove(input_data, session=session)
     
     # Return as PNG
     return Response(
